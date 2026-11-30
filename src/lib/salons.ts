@@ -7,8 +7,9 @@
 // code は Supabase の stores.code と一致させています
 //   （shinjuku / shinjuku-south / ebisu）
 // 出典: ホットペッパービューティー 各店舗ページ（hpbUrl）
-// ネット予約先（reserveUrl）は店舗ごとに異なります。
-//   新宿店・新宿南口店 … サロリザ / 恵比寿店 … ホットペッパービューティー
+// ネット予約先は NOBLE 公式LINE予約（サロンワンの予約フォーム）。
+//   店舗ごとに「はじめての方」「2回目以降の方」の2つのフォームがあります。
+//   新規様限定価格は「はじめての方」のフォームにだけ出ます。
 // ============================================================
 
 export interface SalonInfo {
@@ -50,10 +51,10 @@ export interface SalonInfo {
   notes: string[];
   /** ホットペッパービューティーの店舗ページ（メニュー・口コミの参照用） */
   hpbUrl: string;
-  /** ネット予約ページ */
-  reserveUrl: string;
-  /** 予約ページの提供元。ボタン下の案内文に出します */
-  reserveSite: string;
+  /** ネット予約ページ（はじめての方＝NOBLE系列店を初めて利用する方。新規様限定価格） */
+  reserveFirstUrl: string;
+  /** ネット予約ページ（2回目以降の方） */
+  reserveRepeatUrl: string;
   /** 地図検索に使う文字列（建物名まで入れると精度が上がる） */
   mapQuery: string;
 }
@@ -112,8 +113,10 @@ export const SALONS: SalonInfo[] = [
       "ご予約が取りにくい場合は新宿南口店もぜひご利用ください。",
     ],
     hpbUrl: "https://beauty.hotpepper.jp/kr/slnH000574408/",
-    reserveUrl: "https://saloriza.com/provider/167/reserve/",
-    reserveSite: "サロリザ",
+    reserveFirstUrl:
+      "https://form.salonone.net/brands/36580/shops/36619/form/CJMR01f9Kp0p.html",
+    reserveRepeatUrl:
+      "https://form.salonone.net/brands/36580/shops/36619/form/dUE02nUd8seH.html",
     mapQuery: "東京都渋谷区代々木2-11-5 アクティブ新宿",
   },
   {
@@ -152,8 +155,10 @@ export const SALONS: SalonInfo[] = [
       "ハーブピーリングはダウンタイムがございます。ご予定に余裕をもってご予約ください。",
     ],
     hpbUrl: "https://beauty.hotpepper.jp/kr/slnH000624712/",
-    reserveUrl: "https://saloriza.com/provider/1066/reserve/",
-    reserveSite: "サロリザ",
+    reserveFirstUrl:
+      "https://form.salonone.net/brands/36580/shops/36564/form/hdRyh9zrhaan.html",
+    reserveRepeatUrl:
+      "https://form.salonone.net/brands/36580/shops/36564/form/LPtv57UxHVOb.html",
     mapQuery: "東京都渋谷区代々木1-57-2 ドルミ代々木",
   },
   {
@@ -192,8 +197,10 @@ export const SALONS: SalonInfo[] = [
       "お電話番号は非公開です。お問い合わせはLINEをご利用ください。",
     ],
     hpbUrl: "https://beauty.hotpepper.jp/kr/slnH000817948/",
-    reserveUrl: "https://beauty.hotpepper.jp/kr/slnH000817948/coupon/",
-    reserveSite: "ホットペッパービューティー",
+    reserveFirstUrl:
+      "https://form.salonone.net/brands/36580/shops/67061/form/cbPBOKW7oLgO.html",
+    reserveRepeatUrl:
+      "https://form.salonone.net/brands/36580/shops/67061/form/nIZffUtDupXf.html",
     mapQuery: "東京都渋谷区恵比寿西1-15-2 アパルトマンイトウ",
   },
 ];
