@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { COMMON_NOTES, SALONS } from "@/lib/salons";
+import { ReserveButtons } from "./reserve-buttons";
 
 export const metadata: Metadata = {
   title: "店舗一覧・ご予約 | ハーブピーリング専門店 ノーブル",
@@ -41,16 +42,8 @@ export default function SalonsPage() {
               <Row label="住所">{salon.address}</Row>
             </dl>
 
-            <div className="mt-5 space-y-2.5">
-              <a
-                href={salon.reserveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(184,155,94,0.35)] transition-colors hover:bg-gold-dk"
-              >
-                この店舗をネット予約する
-                <span aria-hidden>›</span>
-              </a>
+            <div className="mt-5 space-y-3">
+              <ReserveButtons salon={salon} />
               <Link
                 href={`/salons/${salon.code}`}
                 className="flex min-h-12 w-full items-center justify-center rounded-full border border-gold bg-surface px-5 text-sm font-semibold text-gold-dk transition-colors hover:bg-gold-soft"

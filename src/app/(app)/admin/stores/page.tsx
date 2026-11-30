@@ -78,14 +78,24 @@ export default function AdminStoresPage() {
               </a>
             </Row>
             <Row label="ネット予約">
-              <a
-                href={salon.reserveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold-dk underline underline-offset-2 break-all"
-              >
-                {salon.reserveSite}
-              </a>
+              <ul className="space-y-1.5">
+                {[
+                  { label: "はじめての方", url: salon.reserveFirstUrl },
+                  { label: "2回目以降の方", url: salon.reserveRepeatUrl },
+                ].map((r) => (
+                  <li key={r.label}>
+                    <span className="block text-xs text-muted">{r.label}</span>
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-gold-dk underline underline-offset-2 break-all"
+                    >
+                      {r.url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </Row>
             <Row label="地図">
               <a

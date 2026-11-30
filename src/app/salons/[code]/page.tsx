@@ -11,6 +11,7 @@ import {
   mapLinkUrl,
   telHref,
 } from "@/lib/salons";
+import { ReserveButtons } from "../reserve-buttons";
 
 // 3店舗ぶんを事前生成（内容は静的なのでリクエスト時の処理は不要）
 export function generateStaticParams() {
@@ -64,18 +65,9 @@ export default async function SalonDetailPage({
       {/* ご予約導線 */}
       <section className="noble-card gold-hairline p-5">
         <h2 className="serif text-lg text-ink text-center">ご予約</h2>
-        <a
-          href={salon.reserveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(184,155,94,0.35)] transition-colors hover:bg-gold-dk"
-        >
-          24時間ネット予約する
-          <span aria-hidden>›</span>
-        </a>
-        <p className="text-[11px] text-muted text-center mt-2">
-          {salon.reserveSite}の予約ページが開きます
-        </p>
+        <div className="mt-4">
+          <ReserveButtons salon={salon} />
+        </div>
 
         {/* 電話番号のない店舗はLINEのみを大きく出す */}
         <div
